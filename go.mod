@@ -18,3 +18,5 @@ require (
 	golang.org/x/exp v0.0.0-20261201173642-769317750722 // indirect
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 )
+
+replace github.com/MarkRosemaker/openapi => ../openapi

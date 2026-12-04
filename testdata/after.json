@@ -1853,6 +1853,26 @@
           }
         }
       },
+      "uri-widens-to-iri": {
+        "description": "A link recorded with characters beyond ASCII is an IRI, of which every URI is one: merged with a URI, it stays an IRI, a string a client keeps as sent.",
+        "properties": {
+          "a": {
+            "type": "string",
+            "format": "iri",
+            "example": "https://freepublicapis.com/dólar-y-monedas-api"
+          }
+        }
+      },
+      "iri-widens-uri": {
+        "description": "A URI merged with a link recorded with characters beyond ASCII becomes an IRI, and keeps its example.",
+        "properties": {
+          "a": {
+            "type": "string",
+            "format": "iri",
+            "example": "https://freepublicapis.com/emojihub"
+          }
+        }
+      },
       "bare-string-keeps-no-format": {
         "description": "A string an upstream specification declares without a format keeps none, whatever the recorded value's: one value cannot say what every value is, and a client would reject those it does not fit.",
         "properties": {
