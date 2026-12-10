@@ -2728,6 +2728,22 @@
           }
         }
       },
+      "unix-time-over-int64": {
+        "description": "So does an integer date-time, a time in unix seconds.",
+        "prefixItems": [
+          {
+            "type": "integer",
+            "format": "int64"
+          }
+        ],
+        "properties": {
+          "a": {
+            "type": "integer",
+            "format": "date-time",
+            "example": 1795035600
+          }
+        }
+      },
       "duration-ms-over-int32": {
         "description": "So does a duration in milliseconds, over an int32.",
         "prefixItems": [

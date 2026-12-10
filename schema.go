@@ -284,14 +284,16 @@ func reconcileTypeMismatch(a, b *openapi.Schema, tp openapi.DataType, isParam bo
 }
 
 // widenIntegerFormat gives integers a and b the wider of their formats, int64 over int32 and uint64 over uint32, and a
-// 64-bit one where an example does not fit 32 bits. date-time-ms and duration-ms stay over int32 and int64.
+// 64-bit one where an example does not fit 32 bits. date-time, of unix seconds, date-time-ms and duration-ms stay over int32 and int64.
 func widenIntegerFormat(a, b *openapi.Schema) {
-	// a time or duration in milliseconds is an integer of 64 bits that says more: it stays over int32 and int64
+	// a time in unix seconds or milliseconds, or a duration in milliseconds, is an integer of 64 bits that says more:
+	// it stays over int32 and int64
 	for _, pair := range [][2]*openapi.Schema{{a, b}, {b, a}} {
-		ms, other := pair[0], pair[1]
-		if (ms.Format == openapi.FormatDateTimeMs || ms.Format == openapi.FormatDurationMs) &&
+		t, other := pair[0], pair[1]
+		if (t.Format == openapi.FormatDateTime || t.Format == openapi.FormatDateTimeMs ||
+			t.Format == openapi.FormatDurationMs) &&
 			(other.Format == openapi.FormatInt32 || other.Format == openapi.FormatInt64) {
-			other.Format = ms.Format
+			other.Format = t.Format
 			return
 		}
 	}
