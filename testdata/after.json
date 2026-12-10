@@ -1750,6 +1750,26 @@
           }
         }
       },
+      "milliseconds-over-int64": {
+        "description": "A time in milliseconds, as a name and value tell it, meets the int64 an earlier recording gave the same value: the time stays, as it is an integer of 64 bits too.",
+        "properties": {
+          "a": {
+            "type": "integer",
+            "format": "date-time-ms",
+            "example": 1626804748216
+          }
+        }
+      },
+      "duration-ms-over-int32": {
+        "description": "So does a duration in milliseconds, over an int32.",
+        "properties": {
+          "a": {
+            "type": "integer",
+            "format": "duration-ms",
+            "example": 10000
+          }
+        }
+      },
       "numeric-string-or-number": {
         "description": "A number sent as a string, \"9.5\", and now and then as a number, 0.0, is a oneOf of both; a later string merges into its own alternative.",
         "properties": {
