@@ -42,7 +42,12 @@ particular ways that sample-derived schemas disagree:
   write such a link back escaped.
 - **Empty dates and links** — a `date`, `date-time`, `uri` or `iri` keeps its
   format when a sample holds an empty string, a value left out, and takes the
-  other's example over it.
+  other's example over it. It does only where every value without the format
+  was empty, in whatever order the samples are merged.
+- **Examples that show more** — an example of a zero value, `""`, `0` or
+  `false`, gives way to one of the same type that is not, so the merged
+  example shows what the API sends, and is a zero value only where every
+  sample held one.
 - **Numbers sent as strings** — a value seen as a numeric string, such as
   `"9.5"`, in one sample and as a number, such as `0.0`, in another becomes a
   `oneOf` of a string and a number; an integer's alternative is a number, as the

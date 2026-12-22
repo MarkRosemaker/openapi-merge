@@ -49,7 +49,7 @@
           "a": {
             "description": "The archived status of the page.",
             "type": "boolean",
-            "example": false
+            "example": true
           }
         }
       },
@@ -1920,6 +1920,33 @@
             "type": "string",
             "format": "iri",
             "example": "https://freepublicapis.com/dólar-y-monedas-api"
+          }
+        }
+      },
+      "empty-string-then-text-then-uri": {
+        "description": "An empty string, then text, then a link: the text was no link, so the string stays bare, whatever came first.",
+        "properties": {
+          "a": {
+            "type": "string",
+            "example": "none"
+          }
+        }
+      },
+      "empty-string-and-email": {
+        "description": "An empty string beside an email, which may not be empty: the string stays bare, with the email as its example.",
+        "properties": {
+          "a": {
+            "type": "string",
+            "example": "user@example.com"
+          }
+        }
+      },
+      "zero-example-gives-way": {
+        "description": "A zero value gives way to an example that shows more.",
+        "properties": {
+          "a": {
+            "type": "integer",
+            "example": 42
           }
         }
       },

@@ -210,17 +210,43 @@ func reconcileNull(a, b *openapi.Schema, tp openapi.DataType) openapi.DataType {
 	return tp
 }
 
-// improveExample keeps a's example unless it has none, or has only "null"
-// where b's is a real value. A const gets no example, which could only repeat
-// it; a one-value enum still does, since an enum grows from examples.
+// improveExample keeps a's example unless it has none, has only "null" where
+// b's is a real value, or has a zero value ("", 0 or false) where b's is not,
+// which shows more of what the API sends. So a merge, in whatever order, keeps
+// a zero example only where every sample held one. Only a sample of the same
+// type does, since one of another type is reconciled below; where a and b are
+// strings of different formats, a's empty string waits for reconcileFormats, which
+// reads it as every value without the format being empty. A const gets no
+// example, which could only repeat it; a one-value enum still does, since an
+// enum grows from examples.
 func improveExample(a, b *openapi.Schema) {
 	if len(a.Const) > 0 {
 		return
 	}
 
-	if a.Example == nil || (string(a.Example) == null && b.Example != nil) {
+	switch {
+	case a.Example == nil || (string(a.Example) == null && b.Example != nil):
+		a.Example = b.Example
+	case isZeroExample(a.Example) && showsMore(b.Example) && a.Type == b.Type &&
+		(a.Type != openapi.TypeString || a.Format == b.Format):
 		a.Example = b.Example
 	}
+}
+
+// isZeroExample reports whether v is a zero value: "", 0 or false.
+func isZeroExample(v jsontext.Value) bool {
+	var x any
+	if json.Unmarshal(v, &x) != nil {
+		return false
+	}
+
+	return x == "" || x == 0.0 || x == false
+}
+
+// showsMore reports whether v is an example that shows more than a zero value: one that is neither missing, "null"
+// nor a zero value.
+func showsMore(v jsontext.Value) bool {
+	return v != nil && string(v) != null && !isZeroExample(v)
 }
 
 // reconcileTypeMismatch handles a and b disagreeing on type, which a strict
@@ -418,6 +444,10 @@ func reconcileFormats(a, b *openapi.Schema) error {
 				// tells the two apart. Taking the other side's format would claim of every value what one showed, and
 				// a generated client would then reject the values it does not fit. Keep it bare.
 				a.Format, b.Format = "", ""
+
+				if isEmptyString(a.Example) && showsMore(b.Example) {
+					a.Example = b.Example // left to here by improveExample
+				}
 			}
 		default:
 			a.Format = ""
