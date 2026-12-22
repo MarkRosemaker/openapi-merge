@@ -2910,6 +2910,38 @@
           }
         }
       },
+      "uri-stays-for-empty-string": {
+        "description": "An empty string is a link left out, which a client reads as the empty URL: the format stays.",
+        "prefixItems": [
+          {
+            "type": "string",
+            "example": ""
+          }
+        ],
+        "properties": {
+          "a": {
+            "type": "string",
+            "format": "uri",
+            "example": "https://example.com/files/report.pdf"
+          }
+        }
+      },
+      "empty-string-takes-iri": {
+        "description": "The same with the empty string first and an iri, which gives way to the iri's example.",
+        "prefixItems": [
+          {
+            "type": "string",
+            "format": "iri",
+            "example": "https://freepublicapis.com/dólar-y-monedas-api"
+          }
+        ],
+        "properties": {
+          "a": {
+            "type": "string",
+            "example": ""
+          }
+        }
+      },
       "date-stays-for-empty-string": {
         "description": "An empty string is a date left out, which a client reads as the zero date: the format stays.",
         "prefixItems": [

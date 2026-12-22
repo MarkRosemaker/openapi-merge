@@ -84,8 +84,9 @@ particular ways that sample-derived schemas disagree:
   characters beyond ASCII, as `https://freepublicapis.com/dólar-y-monedas-api`,
   becomes an `iri`: every URI is one, and a client that kept a URI would
   write such a link back escaped.
-- **Empty dates** — a `date` or `date-time` keeps its format when a sample holds
-  an empty string, a value left out, and takes the other's example over it.
+- **Empty dates and links** — a `date`, `date-time`, `uri` or `iri` keeps its
+  format when a sample holds an empty string, a value left out, and takes the
+  other's example over it.
 - **Numbers sent as strings** — a value seen as a numeric string, such as
   `"9.5"`, in one sample and as a number, such as `0.0`, in another becomes a
   `oneOf` of a string and a number; an integer's alternative is a number, as the

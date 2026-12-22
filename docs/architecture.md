@@ -31,8 +31,9 @@ required one would fail on `"none"`. The golden case
 `bare-string-keeps-no-format` holds this.
 
 The exceptions are where both sides' values fit the format: `date-basic`
-stays when the value without it is such a date too, and `date` or
-`date-time` stays when that value is an empty string, a date left out.
+stays when the value without it is such a date too, and `date`,
+`date-time`, `uri` or `iri` stays when that value is an empty string, a
+value left out.
 
 An integer without a format is the exception that widens: every sample is
 recorded without one, and an integer of no stated width already allows any,

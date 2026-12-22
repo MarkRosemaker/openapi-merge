@@ -350,6 +350,17 @@ func fitsDateBasic(v jsontext.Value) bool {
 // isEmptyString reports whether v is the empty string.
 func isEmptyString(v jsontext.Value) bool { return string(v) == `""` }
 
+// emptyAllowed reports whether a string of format f may be empty, as a value left out that a client reads as the zero
+// value: a date, a date-time, or a link, which url.Parse reads as the empty URL.
+func emptyAllowed(f openapi.Format) bool {
+	switch f {
+	case openapi.FormatDate, openapi.FormatDateTime, openapi.FormatURI, openapi.FormatIRI:
+		return true
+	default:
+		return false
+	}
+}
+
 // widenURIToIRI makes both an iri if one is an iri and the other a uri: every URI is an IRI, and a value of
 // characters beyond ASCII, as https://freepublicapis.com/dólar-y-monedas-api, is an IRI alone.
 func widenURIToIRI(a, b *openapi.Schema) {
@@ -394,8 +405,8 @@ func reconcileFormats(a, b *openapi.Schema) error {
 			switch f := cmp.Or(a.Format, b.Format); {
 			case f == openapi.FormatDateBasic && fitsDateBasic(a.Example) && fitsDateBasic(b.Example):
 				a.Format, b.Format = f, f
-			case (f == openapi.FormatDate || f == openapi.FormatDateTime) && isEmptyString(withoutFormat(a, b).Example):
-				// an empty string is a date or date-time left out, which a client reads as the zero value
+			case emptyAllowed(f) && isEmptyString(withoutFormat(a, b).Example):
+				// an empty string is a date, a date-time or a link left out, which a client reads as the zero value
 				if isEmptyString(a.Example) {
 					a.Example = b.Example
 				}
