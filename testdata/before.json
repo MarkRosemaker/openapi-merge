@@ -59,14 +59,14 @@
         "prefixItems": [
           {
             "type": "boolean",
-            "example": true
+            "example": false
           }
         ],
         "properties": {
           "a": {
             "description": "The archived status of the page.",
             "type": "boolean",
-            "example": false
+            "example": true
           }
         }
       },
@@ -2907,6 +2907,89 @@
           "a": {
             "description": "Unique character identifier",
             "type": "string"
+          }
+        }
+      },
+      "uri-stays-for-empty-string": {
+        "description": "An empty string is a link left out, which a client reads as the empty URL: the format stays.",
+        "prefixItems": [
+          {
+            "type": "string",
+            "example": ""
+          }
+        ],
+        "properties": {
+          "a": {
+            "type": "string",
+            "format": "uri",
+            "example": "https://example.com/files/report.pdf"
+          }
+        }
+      },
+      "empty-string-takes-iri": {
+        "description": "The same with the empty string first and an iri, which gives way to the iri's example.",
+        "prefixItems": [
+          {
+            "type": "string",
+            "format": "iri",
+            "example": "https://freepublicapis.com/dólar-y-monedas-api"
+          }
+        ],
+        "properties": {
+          "a": {
+            "type": "string",
+            "example": ""
+          }
+        }
+      },
+      "empty-string-then-text-then-uri": {
+        "description": "An empty string, then text, then a link: the text was no link, so the string stays bare, whatever came first.",
+        "prefixItems": [
+          {
+            "type": "string",
+            "example": "none"
+          },
+          {
+            "type": "string",
+            "format": "uri",
+            "example": "https://example.com/files/report.pdf"
+          }
+        ],
+        "properties": {
+          "a": {
+            "type": "string",
+            "example": ""
+          }
+        }
+      },
+      "empty-string-and-email": {
+        "description": "An empty string beside an email, which may not be empty: the string stays bare, with the email as its example.",
+        "prefixItems": [
+          {
+            "type": "string",
+            "format": "email",
+            "example": "user@example.com"
+          }
+        ],
+        "properties": {
+          "a": {
+            "type": "string",
+            "example": ""
+          }
+        }
+      },
+      "zero-example-gives-way": {
+        "description": "A zero value gives way to an example that shows more.",
+        "prefixItems": [
+          {
+            "type": "integer",
+            "example": 42
+          }
+        ],
+        "properties": {
+          "a": {
+            "type": "integer",
+            "example": 0
           }
         }
       },

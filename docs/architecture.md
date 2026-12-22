@@ -31,8 +31,13 @@ required one would fail on `"none"`. The golden case
 `bare-string-keeps-no-format` holds this.
 
 The exceptions are where both sides' values fit the format: `date-basic`
-stays when the value without it is such a date too, and `date` or
-`date-time` stays when that value is an empty string, a date left out.
+stays when the value without it is such a date too, and `date`,
+`date-time`, `uri` or `iri` stays when that value is an empty string, a
+value left out. The merged schema keeps one example, so that example must
+say whether every value without the format was empty: a zero example gives
+way to one of the same type that is not, so it stays `""` only where every
+sample was empty, in whatever order they are merged. The golden case
+`empty-string-then-text-then-uri` holds this.
 
 An integer without a format is the exception that widens: every sample is
 recorded without one, and an integer of no stated width already allows any,
