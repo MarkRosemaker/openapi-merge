@@ -7,7 +7,7 @@ import (
 	merge "github.com/MarkRosemaker/openapi-merge"
 )
 
-func TestSchemaRefs(t *testing.T) {
+func TestSchemas(t *testing.T) {
 	t.Parallel()
 
 	// a starts out nil: merging must still make the new entry visible to the
@@ -30,7 +30,7 @@ func TestSchemaRefs(t *testing.T) {
 	}
 }
 
-func TestSchemaRefs_MergeExistingKey(t *testing.T) {
+func TestSchemas_MergeExistingKey(t *testing.T) {
 	t.Parallel()
 
 	a := openapi.Schemas{"name": &openapi.Schema{Type: openapi.TypeString}}
