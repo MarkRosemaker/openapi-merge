@@ -2,7 +2,6 @@
 go get github.com/MarkRosemaker/openapi-merge
 ```
 
-
 ```go
 import (
     "github.com/MarkRosemaker/openapi"
@@ -25,9 +24,9 @@ Merging is available for each object kind:
 | Function | Merges |
 |---|---|
 | `merge.Schema(a, b *openapi.Schema, isParam bool)` | Two schemas |
-| `merge.SchemaRefs(a *openapi.SchemaRefs, b openapi.SchemaRefs)` | Two sets of named schemas |
-| `merge.Parameter(a, b *openapi.Parameter)` | Two parameters |
-| `merge.Response(a, b *openapi.Response)` | Two responses |
+| `merge.Schemas(a *openapi.Schemas, b openapi.Schemas)` | Two sets of named schemas |
+| `merge.Parameter(a, b *openapi.Parameter)` | Two parameters, each with a schema |
+| `merge.Response(a, b *openapi.Response)` | Two responses: their descriptions and content |
 | `merge.MediaType(a, b *openapi.MediaType)` | Two media types |
 | `merge.Content(a *openapi.Content, b openapi.Content)` | Two content maps |
 

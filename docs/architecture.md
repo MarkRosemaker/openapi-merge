@@ -12,7 +12,8 @@ A merged schema may describe more values than either side, never fewer. A
 schema that rejects a value the API sends breaks every client generated from
 it, so where the sides disagree, the merge keeps what both allow: an optional
 member, a nullable type, a wider integer, a number for an integer, a `oneOf`
-of shapes that do not merge.
+of shapes that do not merge. Where it does not hold yet is on the
+[roadmap](roadmap.md).
 
 Narrowing is openapi-enrich's: it derives a schema from recorded values alone,
 and where every value it has seen shares a format, that format is the best it

@@ -1824,6 +1824,24 @@
           }
         }
       },
+      "integer-or-numeric-string": {
+        "description": "The same with the integer first.",
+        "properties": {
+          "a": {
+            "oneOf": [
+              {
+                "type": "string",
+                "example": "52"
+              },
+              {
+                "type": "number",
+                "format": "double",
+                "example": 7
+              }
+            ]
+          }
+        }
+      },
       "date-basic-stays": {
         "description": "A date in ISO 8601's basic form, a format no sample is recorded with, stays where the sample's value fits it.",
         "properties": {
