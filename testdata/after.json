@@ -1842,6 +1842,23 @@
           }
         }
       },
+      "integer-without-example-or-numeric-string": {
+        "description": "An integer without an example, as a query parameter's, does not take the string's for its number.",
+        "properties": {
+          "a": {
+            "oneOf": [
+              {
+                "type": "string",
+                "example": "52.5"
+              },
+              {
+                "type": "number",
+                "format": "double"
+              }
+            ]
+          }
+        }
+      },
       "date-basic-stays": {
         "description": "A date in ISO 8601's basic form, a format no sample is recorded with, stays where the sample's value fits it.",
         "properties": {

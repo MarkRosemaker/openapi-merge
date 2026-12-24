@@ -1424,6 +1424,10 @@ func mergeStringOrNumber(a, b *openapi.Schema) {
 	str.Title, str.Description = "", ""
 	num.Title, num.Description = "", ""
 
+	if num.Example.Kind() == jsontext.KindString {
+		num.Example = nil // it had none of its own, so improveExample gave it the string's
+	}
+
 	if num.Type == openapi.TypeInteger {
 		num.Type, num.Format = openapi.TypeNumber, openapi.FormatDouble
 	}
