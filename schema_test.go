@@ -32,21 +32,15 @@ func TestIsSamples(t *testing.T) {
 	}
 }
 
-// A string that is no number contradicts an integer, as "baz" a field seen as 123 or abc a parameter declared an
-// integer: the merge fails rather than keep the integer.
+// A string that is no number contradicts an integer a parameter is declared, as abc: the merge fails rather than keep
+// the integer. In a body, as "baz" beside a field seen as 123, the two are a oneOf, as testdata shows.
 func TestSchema_StringContradictsInteger(t *testing.T) {
 	t.Parallel()
 
-	for name, isParam := range map[string]bool{"body": false, "parameter": true} {
-		t.Run(name, func(t *testing.T) {
-			t.Parallel()
+	a := &openapi.Schema{Type: openapi.TypeInteger}
+	b := &openapi.Schema{Type: openapi.TypeString, Example: jsontext.Value(`"baz"`)}
 
-			a := &openapi.Schema{Type: openapi.TypeInteger}
-			b := &openapi.Schema{Type: openapi.TypeString, Example: jsontext.Value(`"baz"`)}
-
-			if err := merge.Schema(a, b, isParam); err == nil {
-				t.Fatalf("merged into %s", a.Type)
-			}
-		})
+	if err := merge.Schema(a, b, true); err == nil {
+		t.Fatalf("merged into %s", a.Type)
 	}
 }

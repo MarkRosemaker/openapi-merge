@@ -1859,6 +1859,40 @@
           }
         }
       },
+      "number-or-words": {
+        "description": "A value seen as a number and as words, as a plan's traffic 30 or \"unlimited\", is a oneOf of both, the number first, and a later number goes to its own.",
+        "properties": {
+          "a": {
+            "oneOf": [
+              {
+                "type": "integer",
+                "example": 30
+              },
+              {
+                "type": "string",
+                "example": "unlimited"
+              }
+            ]
+          }
+        }
+      },
+      "words-or-number": {
+        "description": "The same with the words first.",
+        "properties": {
+          "a": {
+            "oneOf": [
+              {
+                "type": "integer",
+                "example": 30
+              },
+              {
+                "type": "string",
+                "example": "unlimited"
+              }
+            ]
+          }
+        }
+      },
       "date-basic-stays": {
         "description": "A date in ISO 8601's basic form, a format no sample is recorded with, stays where the sample's value fits it.",
         "properties": {
