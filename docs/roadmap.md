@@ -5,9 +5,6 @@
 Merging should only ever widen, but in these cases the merged schema rejects
 a value one of the sides allowed:
 
-- **An integer merged with a string of words** stays an integer, without a
-  word of the string. The other way round, it is an error. Either a `oneOf`
-  of the two or an error would do in both.
 - **Constraints of the specification so far** stay as they are when a sample
   does not fit them: `const`, `pattern`, `minimum`, `maximum`, their exclusive
   forms, `multipleOf`, `minLength`, `maxLength`, `uniqueItems` and
