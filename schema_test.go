@@ -1,6 +1,7 @@
 package merge_test
 
 import (
+	"encoding/json/jsontext"
 	"testing"
 
 	"github.com/MarkRosemaker/openapi"
@@ -28,5 +29,24 @@ func TestIsSamples(t *testing.T) {
 
 	if merge.IsSamples(&openapi.Schema{AnyOf: openapi.SchemaList{{Type: openapi.TypeString}}}) {
 		t.Error("a plain anyOf taken for samples")
+	}
+}
+
+// A string that is no number contradicts an integer, as "baz" a field seen as 123 or abc a parameter declared an
+// integer: the merge fails rather than keep the integer.
+func TestSchema_StringContradictsInteger(t *testing.T) {
+	t.Parallel()
+
+	for name, isParam := range map[string]bool{"body": false, "parameter": true} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+
+			a := &openapi.Schema{Type: openapi.TypeInteger}
+			b := &openapi.Schema{Type: openapi.TypeString, Example: jsontext.Value(`"baz"`)}
+
+			if err := merge.Schema(a, b, isParam); err == nil {
+				t.Fatalf("merged into %s", a.Type)
+			}
+		})
 	}
 }
